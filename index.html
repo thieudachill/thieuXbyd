@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nguyễn Thái Thiệu — AI & Automation Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;border-radius:0!important}
+:root{
+  --bg:#0A0A0A;--bg2:#111;
+  --pink:#FF0080;--cyan:#00FFFF;--green:#ADFF2F;
+  --white:#fff;--gray:#A0A0A0;--dim:#2A2A2A;
+  --sp:#FF0080 5px 5px 0px;--sc:#00FFFF 5px 5px 0px;--sg:#ADFF2F 5px 5px 0px;
+  --gp:0 0 12px rgba(255,0,128,.7),0 0 28px rgba(255,0,128,.25);
+  --gc:0 0 12px rgba(0,255,255,.7),0 0 28px rgba(0,255,255,.25);
+  --gg:0 0 12px rgba(173,255,47,.7),0 0 28px rgba(173,255,47,.25);
+  --fd:'Bebas Neue',sans-serif;--fb:'Syne',sans-serif;--fm:'Space Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{
+  background-color:var(--bg);color:var(--white);font-family:var(--fb);
+  background-image:radial-gradient(circle,rgba(255,255,255,.055) 1px,transparent 1px);
+  background-size:28px 28px;overflow-x:hidden
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 48px;
+  border-bottom:2px solid rgba(255,0,128,.25);
+  background:rgba(10,10,10,.92);backdrop-filter:blur(14px);
+  transition:border-color .3s
+}
+.nav-logo{font-family:var(--fd);font-size:22px;color:var(--pink);text-shadow:var(--gp);letter-spacing:3px}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{
+  color:var(--gray);text-decoration:none;font-family:var(--fm);
+  font-size:11px;text-transform:uppercase;letter-spacing:2px;
+  transition:color .2s,text-shadow .2s
+}
+.nav-links a:hover{color:var(--cyan);text-shadow:var(--gc)}
+
+/* HERO */
+#hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;
+  padding:120px 48px 80px;overflow:hidden
+}
+#hero-canvas{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hero-inner{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1fr auto;
+  gap:64px;align-items:center;
+  width:100%;max-width:1380px;margin:0 auto
+}
+.hero-label{
+  font-family:var(--fm);font-size:11px;color:var(--cyan);
+  text-transform:uppercase;letter-spacing:4px;margin-bottom:20px;
+  display:flex;align-items:center;gap:14px
+}
+.hero-label::before{content:'';display:inline-block;width:32px;height:2px;background:var(--cyan);box-shadow:var(--gc)}
+.hero-name{
+  font-family:var(--fd);
+  font-size:clamp(56px,9.5vw,136px);
+  line-height:.88;color:var(--white);
+  text-transform:uppercase;letter-spacing:2px;margin-bottom:10px
+}
+.hero-name .pk{color:var(--pink);text-shadow:var(--gp)}
+.hero-sub{
+  font-family:var(--fm);font-size:13px;color:var(--gray);
+  margin-bottom:22px;letter-spacing:2px
+}
+.hero-title{
+  font-family:var(--fd);
+  font-size:clamp(22px,3.6vw,48px);
+  color:var(--cyan);text-shadow:var(--gc);
+  letter-spacing:3px;margin-bottom:28px;text-transform:uppercase
+}
+.hero-tagline{
+  font-size:18px;color:var(--gray);
+  border-left:3px solid var(--pink);
+  padding-left:22px;margin-bottom:44px;
+  max-width:480px;line-height:1.65;font-style:italic
+}
+.hero-tagline strong{color:var(--white);font-style:normal}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 28px;font-family:var(--fm);font-size:12px;font-weight:700;
+  text-decoration:none;text-transform:uppercase;letter-spacing:2px;
+  cursor:pointer;border:none;transition:transform .15s,box-shadow .15s
+}
+.btn-p{background:var(--pink);color:var(--bg);box-shadow:var(--sp)}
+.btn-p:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--pink)}
+.btn-s{background:transparent;color:var(--cyan);border:2px solid var(--cyan);box-shadow:var(--sc)}
+.btn-s:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--cyan);background:rgba(0,255,255,.07)}
+
+/* AVATAR */
+.hero-avatar{position:relative;flex-shrink:0}
+.avatar-sq{
+  width:200px;height:200px;
+  border:3px solid var(--pink);
+  box-shadow:var(--sp),var(--gp);
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,0,128,.04);position:relative
+}
+.avatar-sq::before{
+  content:'';position:absolute;
+  top:-10px;left:-10px;right:10px;bottom:10px;
+  border:1px solid rgba(255,0,128,.28);pointer-events:none
+}
+.avatar-init{font-family:var(--fd);font-size:92px;color:var(--pink);text-shadow:var(--gp);line-height:1}
+.avatar-badge{
+  position:absolute;bottom:-15px;right:-15px;
+  background:var(--cyan);color:var(--bg);
+  font-family:var(--fm);font-size:10px;font-weight:700;
+  padding:6px 12px;text-transform:uppercase;letter-spacing:2px;
+  box-shadow:3px 3px 0 var(--bg)
+}
+
+/* STATS */
+#stats{padding:0 48px}
+.stats-wrap{
+  max-width:1380px;margin:0 auto;
+  border:2px solid var(--dim);border-top:3px solid var(--pink);
+  display:grid;grid-template-columns:repeat(4,1fr)
+}
+.stat{
+  padding:40px 28px;text-align:center;
+  border-right:2px solid var(--dim);transition:background .3s
+}
+.stat:last-child{border-right:none}
+.stat:hover{background:rgba(255,0,128,.03)}
+.stat-n{font-family:var(--fd);font-size:clamp(44px,6vw,80px);line-height:1;margin-bottom:8px}
+.stat-n.pk{color:var(--pink);text-shadow:var(--gp)}
+.stat-n.cy{color:var(--cyan);text-shadow:var(--gc)}
+.stat-n.gr{color:var(--green);text-shadow:var(--gg)}
+.stat-n.wh{color:var(--white)}
+.stat-l{font-family:var(--fm);font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:2px}
+
+/* SECTION BASE */
+section{padding:100px 48px}
+.inner{max-width:1380px;margin:0 auto}
+.s-tag{
+  font-family:var(--fm);font-size:11px;color:var(--cyan);
+  text-transform:uppercase;letter-spacing:4px;margin-bottom:12px;
+  display:flex;align-items:center;gap:10px
+}
+.s-tag::before{content:'//';color:var(--pink)}
+.s-title{
+  font-family:var(--fd);font-size:clamp(44px,7vw,100px);
+  line-height:.9;text-transform:uppercase;letter-spacing:2px;margin-bottom:60px
+}
+.s-title .pk{color:var(--pink)}
+.s-title .cy{color:var(--cyan)}
+.s-title .gr{color:var(--green)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.rv.on{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+.d4{transition-delay:.4s}.d5{transition-delay:.5s}.d6{transition-delay:.6s}
+
+/* BIO */
+#bio{border-top:1px solid var(--dim);border-bottom:1px solid var(--dim)}
+.bio-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.bio-r p{font-size:17px;line-height:1.85;color:var(--gray);margin-bottom:18px}
+.bio-r p strong{color:var(--white)}
+.bio-r p strong.cy{color:var(--cyan)}
+.bio-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btag{
+  font-family:var(--fm);font-size:11px;padding:6px 14px;
+  text-transform:uppercase;letter-spacing:2px;
+  border:1px solid var(--dim);color:var(--gray);transition:border-color .2s,color .2s
+}
+.btag:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* PROJECTS */
+#projects{background:linear-gradient(180deg,var(--bg) 0%,#0d0d0d 100%)}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.pcard{
+  padding:36px 30px;border:1px solid var(--dim);
+  position:relative;transition:transform .2s,box-shadow .2s,background .2s;
+  margin-right:-1px;margin-bottom:-1px
+}
+.pcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.pcard.bp::before{background:var(--pink)}
+.pcard.bc::before{background:var(--cyan)}
+.pcard.bg::before{background:var(--green)}
+.pcard.bp:hover{transform:translate(-4px,-4px);box-shadow:6px 6px 0 var(--pink);background:rgba(255,0,128,.02);z-index:2}
+.pcard.bc:hover{transform:translate(-4px,-4px);box-shadow:6px 6px 0 var(--cyan);background:rgba(0,255,255,.02);z-index:2}
+.pcard.bg:hover{transform:translate(-4px,-4px);box-shadow:6px 6px 0 var(--green);background:rgba(173,255,47,.02);z-index:2}
+.p-num{font-family:var(--fm);font-size:11px;color:var(--dim);margin-bottom:20px;letter-spacing:2px}
+.p-name{font-family:var(--fd);font-size:34px;text-transform:uppercase;letter-spacing:2px;margin-bottom:14px;line-height:1}
+.p-name.pk{color:var(--pink)}.p-name.cy{color:var(--cyan)}.p-name.gr{color:var(--green)}
+.p-desc{font-size:14px;color:var(--gray);line-height:1.72;margin-bottom:18px}
+.p-res{
+  font-family:var(--fm);font-size:12px;color:var(--white);
+  background:rgba(255,255,255,.04);border-left:2px solid;
+  padding:10px 14px;margin-bottom:24px;line-height:1.5
+}
+.p-res.pk{border-color:var(--pink)}.p-res.cy{border-color:var(--cyan)}.p-res.gr{border-color:var(--green)}
+.p-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ptag{font-family:var(--fm);font-size:10px;padding:4px 10px;text-transform:uppercase;letter-spacing:2px}
+.t-int{background:rgba(255,0,128,.1);color:var(--pink);border:1px solid rgba(255,0,128,.3)}
+.t-live{background:rgba(173,255,47,.1);color:var(--green);border:1px solid rgba(173,255,47,.3)}
+.plink{
+  font-family:var(--fm);font-size:11px;text-decoration:none;
+  text-transform:uppercase;letter-spacing:2px;
+  padding:8px 16px;border:1px solid;
+  display:inline-flex;align-items:center;gap:6px;transition:all .2s
+}
+.plink.pk{color:var(--pink);border-color:var(--pink)}
+.plink.pk:hover{background:var(--pink);color:var(--bg)}
+.plink.cy{color:var(--cyan);border-color:var(--cyan)}
+.plink.cy:hover{background:var(--cyan);color:var(--bg)}
+.plink.gr{color:var(--green);border-color:var(--green)}
+.plink.gr:hover{background:var(--green);color:var(--bg)}
+.p-no-link{font-family:var(--fm);font-size:11px;color:var(--pink);letter-spacing:1px}
+
+/* TIMELINE */
+#experience{border-top:1px solid var(--dim)}
+.tl{position:relative;padding-left:60px;display:flex;flex-direction:column}
+.tl::before{
+  content:'';position:absolute;left:12px;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,var(--pink) 0%,var(--cyan) 50%,var(--green) 100%)
+}
+.tl-item{position:relative;padding:40px 0;border-bottom:1px solid var(--dim)}
+.tl-item:last-child{border-bottom:none}
+.tl-dot{
+  position:absolute;left:-60px;top:44px;
+  width:26px;height:26px;background:var(--bg);border:2px solid;
+  display:flex;align-items:center;justify-content:center
+}
+.tl-dot.pk{border-color:var(--pink)}.tl-dot.cy{border-color:var(--cyan)}.tl-dot.gr{border-color:var(--green)}
+.tl-dot-in{width:8px;height:8px}
+.tl-dot.pk .tl-dot-in{background:var(--pink)}
+.tl-dot.cy .tl-dot-in{background:var(--cyan)}
+.tl-dot.gr .tl-dot-in{background:var(--green)}
+.tl-yr{font-family:var(--fm);font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:3px;margin-bottom:8px}
+.tl-co{font-family:var(--fd);font-size:28px;text-transform:uppercase;letter-spacing:2px;margin-bottom:4px}
+.tl-co.pk{color:var(--pink)}.tl-co.cy{color:var(--cyan)}.tl-co.gr{color:var(--green)}.tl-co.wh{color:var(--white)}
+.tl-role{font-size:14px;color:var(--white);font-weight:700;margin-bottom:12px}
+.tl-desc{font-size:14px;color:var(--gray);line-height:1.72;max-width:700px}
+
+/* CREDENTIALS */
+#credentials{background:var(--bg2);border-top:3px solid var(--cyan)}
+.cred-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  border:2px solid var(--dim)
+}
+.cred-col{padding:48px 40px}
+.cred-col:first-child{border-right:2px solid var(--dim)}
+.cred-h{
+  font-family:var(--fd);font-size:30px;text-transform:uppercase;letter-spacing:3px;
+  margin-bottom:28px;padding-bottom:14px;border-bottom:2px solid
+}
+.cred-h.pk{color:var(--pink);border-color:var(--pink)}
+.cred-h.cy{color:var(--cyan);border-color:var(--cyan)}
+.cred-list{display:flex;flex-direction:column;gap:14px}
+.ci{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:14px;border:1px solid var(--dim);transition:border-color .2s,background .2s
+}
+.ci:hover{border-color:var(--cyan);background:rgba(0,255,255,.02)}
+.ci-ico{font-size:20px;flex-shrink:0;margin-top:2px}
+.ci-name{font-size:14px;font-weight:700;color:var(--white);margin-bottom:4px}
+.ci-by{font-family:var(--fm);font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:1px}
+.ci-link{
+  font-family:var(--fm);font-size:10px;color:var(--cyan);
+  text-decoration:none;text-transform:uppercase;letter-spacing:1px;
+  display:inline-flex;align-items:center;gap:4px;
+  margin-top:8px;transition:color .2s
+}
+.ci-link:hover{color:var(--white)}
+.aw{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:14px;border:1px solid var(--dim);transition:border-color .2s,background .2s
+}
+.aw:hover{border-color:var(--green);background:rgba(173,255,47,.02)}
+.aw-med{font-size:22px;flex-shrink:0}
+.aw-ti{font-size:14px;font-weight:700;color:var(--white);margin-bottom:4px}
+.aw-or{font-family:var(--fm);font-size:11px;color:var(--gray)}
+
+/* PRESS */
+#press{border-top:1px solid var(--dim)}
+.press-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:8px}
+.pc{
+  border:2px solid var(--dim);padding:32px 26px;
+  text-decoration:none;display:block;transition:all .2s;position:relative
+}
+.pc::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--pink);transform:scaleX(0);transform-origin:left;transition:transform .3s
+}
+.pc:hover::after{transform:scaleX(1)}
+.pc:hover{border-color:rgba(255,0,128,.5);background:rgba(255,0,128,.03);transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--pink)}
+.pc-out{font-family:var(--fd);font-size:24px;color:var(--pink);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px}
+.pc-ti{font-size:14px;color:var(--gray);line-height:1.6;font-style:italic}
+.pc-arr{display:block;margin-top:20px;font-family:var(--fm);font-size:11px;color:var(--cyan);text-transform:uppercase;letter-spacing:2px}
+
+/* FOOTER */
+footer{border-top:3px solid var(--pink);padding:60px 48px;background:var(--bg)}
+.ft-inner{
+  max-width:1380px;margin:0 auto;
+  display:grid;grid-template-columns:1fr auto;align-items:start;gap:60px
+}
+.ft-brand{font-family:var(--fd);font-size:clamp(32px,4vw,56px);color:var(--white);text-transform:uppercase;letter-spacing:3px;margin-bottom:10px}
+.ft-tag{font-family:var(--fm);font-size:13px;color:var(--gray);font-style:italic}
+.ft-social{display:flex;flex-direction:column;gap:12px}
+.sl{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--gray);font-family:var(--fm);font-size:12px;text-transform:uppercase;letter-spacing:2px;transition:color .2s}
+.sl:hover{color:var(--cyan)}
+.sl-ic{width:30px;height:30px;border:1px solid var(--dim);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;transition:border-color .2s,background .2s}
+.sl:hover .sl-ic{border-color:var(--cyan);background:rgba(0,255,255,.1)}
+.ft-copy{
+  grid-column:1/-1;border-top:1px solid var(--dim);padding-top:24px;
+  font-family:var(--fm);font-size:11px;color:#444;
+  text-transform:uppercase;letter-spacing:2px
+}
+
+/* MOBILE */
+@media(max-width:900px){
+  nav{padding:12px 20px}
+  .nav-links{display:none}
+  #hero{padding:90px 20px 60px}
+  .hero-inner{grid-template-columns:1fr;gap:36px}
+  .hero-avatar{order:-1}
+  .avatar-sq{width:110px;height:110px}
+  .avatar-init{font-size:56px}
+  section{padding:60px 20px}
+  #stats{padding:0 20px}
+  .stats-wrap{grid-template-columns:1fr 1fr}
+  .stat{border-bottom:2px solid var(--dim)}
+  .bio-grid{grid-template-columns:1fr;gap:40px}
+  .proj-grid{grid-template-columns:1fr}
+  .cred-grid{grid-template-columns:1fr}
+  .cred-col:first-child{border-right:none;border-bottom:2px solid var(--dim)}
+  .press-grid{grid-template-columns:1fr}
+  .ft-inner{grid-template-columns:1fr}
+  .tl{padding-left:44px}
+}
+</style>
+</head>
+<body>
+
+<nav id="topnav">
+  <div class="nav-logo">NTT</div>
+  <ul class="nav-links">
+    <li><a href="#projects">Dự Án</a></li>
+    <li><a href="#experience">Kinh Nghiệm</a></li>
+    <li><a href="#credentials">Chứng Chỉ</a></li>
+    <li><a href="#press">Báo Chí</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-label">AI Training Session · BYD Vietnam · 2026</div>
+      <h1 class="hero-name"><span class="pk">Nguyễn</span><br>Thái Thiệu</h1>
+      <p class="hero-sub">/ Matthew Nguyen &nbsp;·&nbsp; Đà Nẵng, Việt Nam</p>
+      <h2 class="hero-title">AI &amp; Automation Specialist</h2>
+      <p class="hero-tagline"><strong>"Tôi xây AI tools<br>giải quyết vấn đề thật."</strong></p>
+      <div class="hero-ctas">
+        <a href="https://www.linkedin.com/in/matthewnt" target="_blank" class="btn btn-p">→ LinkedIn</a>
+        <a href="#projects" class="btn btn-s">↓ Khám Phá</a>
+      </div>
+    </div>
+    <div class="hero-avatar">
+      <div class="avatar-sq">
+        <span class="avatar-init">NT</span>
+      </div>
+      <div class="avatar-badge">Available ✓</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ STATS ═══════════════════════ -->
+<div id="stats">
+  <div class="stats-wrap">
+    <div class="stat rv"><div class="stat-n pk" data-target="5000" data-suffix="+">0</div><div class="stat-l">Followers LinkedIn</div></div>
+    <div class="stat rv d1"><div class="stat-n cy" data-target="2" data-suffix="+">0</div><div class="stat-l">Năm xây AI tools</div></div>
+    <div class="stat rv d2"><div class="stat-n gr" data-target="5" data-suffix="">0</div><div class="stat-l">Dự án AI production-ready</div></div>
+    <div class="stat rv d3"><div class="stat-n wh" data-target="3" data-suffix="">0</div><div class="stat-l">Giải thưởng quốc gia</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ BIO ═══════════════════════ -->
+<section id="bio">
+  <div class="inner">
+    <div class="bio-grid">
+      <div class="bio-l rv">
+        <div class="s-tag">Về Tôi</div>
+        <h2 class="s-title" style="margin-bottom:0">KHÔNG<br>PHẢI<br><span class="pk">LÝ</span><br>THUYẾT.</h2>
+      </div>
+      <div class="bio-r rv d2">
+        <p>Xuất thân Marketing, đam mê xây dựng — tôi <strong>không chỉ biết AI mà còn tự tay xây các hệ thống AI giải quyết vấn đề thật</strong> trong kinh doanh.</p>
+        <p>Tốt nghiệp FPT University ngành <strong>Digital Marketing</strong>. Trao đổi sinh viên tại <strong>DHBW Heidenheim, Germany</strong>. Từ strategy đến execution — từ marketing đến code — tôi làm đủ.</p>
+        <p>Niềm tin cốt lõi: <strong class="cy">giá trị thật tạo ra cho xã hội mới bền vững</strong> — và AI là công cụ mạnh nhất để tạo ra giá trị đó.</p>
+        <div class="bio-tags">
+          <span class="btag">Prompt Engineering</span>
+          <span class="btag">n8n Automation</span>
+          <span class="btag">AI Workflow Design</span>
+          <span class="btag">Digital Marketing</span>
+          <span class="btag">Product Management</span>
+          <span class="btag">SEO / GEO</span>
+          <span class="btag">Web Development</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ PROJECTS ═══════════════════════ -->
+<section id="projects">
+  <div class="inner">
+    <div class="s-tag rv">Dự Án</div>
+    <h2 class="s-title rv">NHỮNG THỨ<br>TÔI ĐÃ <span class="cy">XÂY.</span></h2>
+    <div class="proj-grid">
+
+      <div class="pcard bp rv">
+        <div class="p-num">01 / INTERNAL TOOL</div>
+        <div class="p-name pk">SimilarAds</div>
+        <p class="p-desc">Ứng dụng AI tạo nội dung quảng cáo cho team marketing — sinh ảnh, sinh video, quản lý template. Full SDLC từ user stories đến deployment.</p>
+        <div class="p-res pk">Production-ready · Đã triển khai nội bộ tại Interate Corp</div>
+        <div class="p-foot">
+          <span class="ptag t-int">Nội Bộ</span>
+          <span class="p-no-link">Liên hệ để xem demo →</span>
+        </div>
+      </div>
+
+      <div class="pcard bc rv d1">
+        <div class="p-num">02 / SOCIAL IMPACT · AI</div>
+        <div class="p-name cy">SafeEdu</div>
+        <p class="p-desc">Nền tảng giáo dục AI phòng chống bạo lực học đường, ma túy, bình đẳng giới — AI companion giúp học sinh chia sẻ về chủ đề nhạy cảm an toàn.</p>
+        <div class="p-res cy">🥈 Giải Nhì — Bộ Công An 2024 · Đưa tin bởi Dân Trí, Tuổi Trẻ Online</div>
+        <div class="p-foot">
+          <span class="ptag t-live">Live</span>
+          <a href="https://www.safe-edu.site/" target="_blank" class="plink cy">Xem dự án →</a>
+        </div>
+      </div>
+
+      <div class="pcard bg rv d2">
+        <div class="p-num">03 / SEO + WEB REBUILD</div>
+        <div class="p-name gr">Yến Sào Tấn Hưng</div>
+        <p class="p-desc">Rebuilt toàn bộ hệ thống website, SEO, đa ngôn ngữ 4 thứ tiếng, AI content workflow tự động. Stack: Astro + Google Cloud Storage.</p>
+        <div class="p-res gr">Trang 2 → Top 2 trang 1 Google · Chi phí giảm 50% · Xong trong 2 tuần</div>
+        <div class="p-foot">
+          <span class="ptag t-live">Live</span>
+          <a href="https://yensaotanhung.vn" target="_blank" class="plink gr">Xem website →</a>
+        </div>
+      </div>
+
+      <div class="pcard bp rv d1">
+        <div class="p-num">04 / AI CONTENT PLATFORM</div>
+        <div class="p-name pk">Studio.thieun.com</div>
+        <p class="p-desc">Nền tảng tạo nội dung marketing bằng AI — hub tổng hợp các workflow AI tôi xây trong sự nghiệp. Authentication, lịch sử tạo, credit &amp; thanh toán.</p>
+        <div class="p-res pk">Next.js · Supabase · Google Cloud Storage · Full-stack production</div>
+        <div class="p-foot">
+          <span class="ptag t-live">Live</span>
+          <a href="https://studio.thieun.com" target="_blank" class="plink pk">Khám phá →</a>
+        </div>
+      </div>
+
+      <div class="pcard bc rv d2">
+        <div class="p-num">05 / SALES TOOL</div>
+        <div class="p-name cy">Báo Giá Dynamic</div>
+        <p class="p-desc">Công cụ báo giá linh hoạt cho sales — nhập liệu nhanh, giao diện đẹp, tuỳ biến cao để sales tự điều chỉnh gói theo từng thương lượng với khách hàng.</p>
+        <div class="p-res cy">⚡ Phù hợp cho team Sales BYD — thử ngay!</div>
+        <div class="p-foot">
+          <span class="ptag t-live">Live</span>
+          <a href="https://hoa-don-exp.pages.dev/" target="_blank" class="plink cy">Dùng thử →</a>
+        </div>
+      </div>
+
+      <div class="pcard bg rv d3">
+        <div class="p-num">06 / AI APP · MVP</div>
+        <div class="p-name gr">InterFin</div>
+        <p class="p-desc">Ứng dụng tư vấn tài chính cá nhân bằng AI — chatbot thông minh, lưu hồ sơ người dùng, quản lý lịch sử hội thoại. Deployed on Vercel.</p>
+        <div class="p-res gr">AI Chatbot · User Profiles · Chat History · Production MVP</div>
+        <div class="p-foot">
+          <span class="ptag t-live">Live</span>
+          <a href="https://interfin-thieu.vercel.app/" target="_blank" class="plink gr">Xem demo →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ EXPERIENCE ═══════════════════════ -->
+<section id="experience">
+  <div class="inner">
+    <div class="s-tag rv">Kinh Nghiệm</div>
+    <h2 class="s-title rv">HÀNH<br>TRÌNH <span class="gr">XÂY.</span></h2>
+    <div class="tl">
+
+      <div class="tl-item rv">
+        <div class="tl-dot pk"><div class="tl-dot-in"></div></div>
+        <div class="tl-yr">2026 · Hiện tại</div>
+        <div class="tl-co pk">Consen.ai</div>
+        <div class="tl-role">Product Owner · Remote</div>
+        <div class="tl-desc">Go-to-market strategy cho Orion — AI content marketing creation platform. Xây core AI content generation engines qua automation workflows. Audit SEO và tích hợp analytics (GA4, Tag Manager, Search Console, Clarity) cho 2 websites của công ty.</div>
+      </div>
+
+      <div class="tl-item rv d1">
+        <div class="tl-dot cy"><div class="tl-dot-in"></div></div>
+        <div class="tl-yr">2025 – 2026</div>
+        <div class="tl-co cy">Interate Corp</div>
+        <div class="tl-role">AI &amp; Automation Specialist · Đà Nẵng</div>
+        <div class="tl-desc">Xây internal AI webapp cho marketing creative creation. Build SEO AI workflow: contextual image generation, auto on-page optimize, contextual internal linking. Stack: n8n automation + prompt engineering.</div>
+      </div>
+
+      <div class="tl-item rv d2">
+        <div class="tl-dot gr"><div class="tl-dot-in"></div></div>
+        <div class="tl-yr">2025 · 5 Tháng</div>
+        <div class="tl-co gr">SmartDev</div>
+        <div class="tl-role">Sales Development Representative · Đà Nẵng</div>
+        <div class="tl-desc">Market research và ICP formulation. Mass outreach qua LinkedIn và Apollo. Tự viết web extension để tối ưu hoá quá trình prospecting — vibe coding in action.</div>
+      </div>
+
+      <div class="tl-item rv d3">
+        <div class="tl-dot pk"><div class="tl-dot-in"></div></div>
+        <div class="tl-yr">2025 · Hiện tại</div>
+        <div class="tl-co wh">Yến Sào Tấn Hưng</div>
+        <div class="tl-role">Digital Marketing Manager · Tự do</div>
+        <div class="tl-desc">Xây và quản lý website, SEO, GEO, analytics cho thương hiệu yến sào 10 năm. Rebuild toàn bộ hệ thống từ zero — Astro frontend, đa ngôn ngữ, AI content workflow tự động.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ CREDENTIALS ═══════════════════════ -->
+<section id="credentials">
+  <div class="inner">
+    <div class="s-tag rv">Chứng Chỉ &amp; Giải Thưởng</div>
+    <h2 class="s-title rv">BẰNG<br>CHỨNG <span class="cy">THẬT.</span></h2>
+    <div class="cred-grid rv">
+      <div class="cred-col">
+        <div class="cred-h pk">Chứng Chỉ</div>
+        <div class="cred-list">
+          <div class="ci">
+            <div class="ci-ico">🤖</div>
+            <div>
+              <div class="ci-name">Google AI Essentials</div>
+              <div class="ci-by">Google · Coursera Specialization</div>
+              <a href="https://www.coursera.org/account/accomplishments/specialization/ABDFAOTSIVGT" target="_blank" class="ci-link">Xem chứng chỉ ↗</a>
+            </div>
+          </div>
+          <div class="ci">
+            <div class="ci-ico">💻</div>
+            <div>
+              <div class="ci-name">Introduction to Software Engineering</div>
+              <div class="ci-by">IBM · Coursera</div>
+              <a href="https://www.coursera.org/account/accomplishments/verify/EAZ2FVP0A5R5" target="_blank" class="ci-link">Xem chứng chỉ ↗</a>
+            </div>
+          </div>
+          <div class="ci">
+            <div class="ci-ico">📋</div>
+            <div>
+              <div class="ci-name">Project Management Principles &amp; Practices</div>
+              <div class="ci-by">University of California, Irvine · Specialization</div>
+              <a href="https://www.coursera.org/account/accomplishments/specialization/WD1ZGT70F8T9" target="_blank" class="ci-link">Xem chứng chỉ ↗</a>
+            </div>
+          </div>
+          <div class="ci">
+            <div class="ci-ico">📈</div>
+            <div>
+              <div class="ci-name">Foundations of Digital Marketing &amp; E-commerce</div>
+              <div class="ci-by">Google · Coursera</div>
+              <a href="https://www.coursera.org/account/accomplishments/certificate/8H77AA85HL6M" target="_blank" class="ci-link">Xem chứng chỉ ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cred-col">
+        <div class="cred-h cy">Giải Thưởng</div>
+        <div class="cred-list">
+          <div class="aw"><div class="aw-med">🥈</div><div><div class="aw-ti">SAFE-EDU AI for Social Impact</div><div class="aw-or">Bộ Công An Việt Nam · 2024</div></div></div>
+          <div class="aw"><div class="aw-med">🥉</div><div><div class="aw-ti">I-CEE International Student Case Competition</div><div class="aw-or">Beijing Foreign Studies University · 2024</div></div></div>
+          <div class="aw"><div class="aw-med">🥇</div><div><div class="aw-ti">FPT x Resup Branding Camp — Brand Identity</div><div class="aw-or">FPT University · 2023</div></div></div>
+          <div class="aw"><div class="aw-med">🥈</div><div><div class="aw-ti">Pitching Challenge Competition</div><div class="aw-or">FPT University · 2024</div></div></div>
+          <div class="aw"><div class="aw-med">🥉</div><div><div class="aw-ti">Solo Đàn Nguyệt — Tích Tịch Tình Tang</div><div class="aw-or">FPT Education · 2022</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ PRESS ═══════════════════════ -->
+<section id="press">
+  <div class="inner">
+    <div class="s-tag rv">Báo Chí</div>
+    <h2 class="s-title rv">TRUYỀN THÔNG<br><span class="pk">NÓI GÌ.</span></h2>
+    <div class="press-grid">
+      <a href="https://tuoitre.vn/dam-me-cach-tan-nhac-truyen-thong-20250220101624963.htm" target="_blank" class="pc rv">
+        <div class="pc-out">Tuổi Trẻ Online</div>
+        <div class="pc-ti">"Đam mê cách tân nhạc truyền thống" — Câu chuyện về hành trình làm mới nhạc cụ truyền thống Việt Nam.</div>
+        <span class="pc-arr">Đọc bài viết →</span>
+      </a>
+      <a href="https://dantri.com.vn/giao-duc/sinh-vien-truong-dai-hoc-fpt-ung-dung-ai-nang-cao-nhan-thuc-ve-ma-tuy-20241111172051769.htm" target="_blank" class="pc rv d1">
+        <div class="pc-out">Dân Trí</div>
+        <div class="pc-ti">Sinh viên FPT ứng dụng AI nâng cao nhận thức về ma túy — Dự án SafeEdu được đưa tin trên truyền thông quốc gia.</div>
+        <span class="pc-arr">Đọc bài viết →</span>
+      </a>
+      <a href="https://chungta.vn/cong-nghe/sinh-vien-fpt-ung-dung-ai-giup-nang-cao-nhan-thuc-ve-ma-tuy-1139295.html" target="_blank" class="pc rv d2">
+        <div class="pc-out">ChungTa.vn</div>
+        <div class="pc-ti">Sinh viên FPT ứng dụng AI giúp nâng cao nhận thức về ma túy — SafeEdu và tác động xã hội từ công nghệ.</div>
+        <span class="pc-arr">Đọc bài viết →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer>
+  <div class="ft-inner">
+    <div>
+      <div class="ft-brand">Nguyễn Thái Thiệu</div>
+      <div class="ft-tag">"Tôi xây AI tools giải quyết vấn đề thật."</div>
+    </div>
+    <div class="ft-social">
+      <a href="https://www.linkedin.com/in/matthewnt" target="_blank" class="sl"><span class="sl-ic">in</span>LinkedIn</a>
+      <a href="https://www.facebook.com/thieu.nguyenthai.71/" target="_blank" class="sl"><span class="sl-ic">fb</span>Facebook</a>
+      <a href="https://instagram.com/thieu.theguy" target="_blank" class="sl"><span class="sl-ic">ig</span>Instagram</a>
+      <a href="https://www.youtube.com/@thieu.dachill" target="_blank" class="sl"><span class="sl-ic">yt</span>YouTube</a>
+      <a href="https://thieun.com" target="_blank" class="sl"><span class="sl-ic">🌐</span>thieun.com</a>
+    </div>
+    <div class="ft-copy">© 2026 Nguyễn Thái Thiệu · AI &amp; Automation Specialist · Đà Nẵng, Việt Nam</div>
+  </div>
+</footer>
+
+<script>
+// ── CANVAS PARTICLES ──
+(function(){
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let pts = [], raf;
+
+  function resize(){
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+  }
+
+  function init(){
+    resize();
+    pts = [];
+    const n = Math.min(Math.floor(canvas.width * canvas.height / 14000), 60);
+    for(let i = 0; i < n; i++){
+      pts.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - .5) * .38,
+        vy: (Math.random() - .5) * .38,
+        r: Math.random() * 1.8 + .6,
+        col: Math.random() > .5 ? '#FF0080' : '#00FFFF',
+        a: Math.random() * .45 + .15
+      });
+    }
+    if(raf) cancelAnimationFrame(raf);
+    draw();
+  }
+
+  function draw(){
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for(let i = 0; i < pts.length; i++){
+      for(let j = i+1; j < pts.length; j++){
+        const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+        const d = Math.sqrt(dx*dx + dy*dy);
+        if(d < 110){
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(255,0,128,${.06 * (1 - d/110)})`;
+          ctx.lineWidth = .6;
+          ctx.moveTo(pts[i].x, pts[i].y);
+          ctx.lineTo(pts[j].x, pts[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+    pts.forEach(p => {
+      ctx.save();
+      ctx.globalAlpha = p.a;
+      ctx.fillStyle = p.col;
+      ctx.shadowColor = p.col;
+      ctx.shadowBlur = 8;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+      p.x += p.vx; p.y += p.vy;
+      if(p.x < 0 || p.x > canvas.width) p.vx *= -1;
+      if(p.y < 0 || p.y > canvas.height) p.vy *= -1;
+    });
+    raf = requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', init);
+  init();
+})();
+
+// ── SCROLL REVEAL ──
+(function(){
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('on'); obs.unobserve(e.target); } });
+  }, {threshold: .1});
+  document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+})();
+
+// ── STATS COUNTER ──
+(function(){
+  function count(el, target, dur){
+    const suf = el.dataset.suffix || '';
+    const t0 = performance.now();
+    (function tick(now){
+      const p = Math.min((now - t0) / dur, 1);
+      const e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.floor(e * target).toLocaleString('vi-VN') + (p >= 1 ? suf : '');
+      if(p < 1) requestAnimationFrame(tick);
+    })(t0);
+  }
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.querySelectorAll('[data-target]').forEach(el => {
+          count(el, parseInt(el.dataset.target), 2000);
+        });
+        obs.unobserve(e.target);
+      }
+    });
+  }, {threshold: .3});
+
+  const s = document.getElementById('stats');
+  if(s) obs.observe(s);
+})();
+
+// ── NAV SCROLL ──
+(function(){
+  const nav = document.getElementById('topnav');
+  window.addEventListener('scroll', () => {
+    nav.style.borderBottomColor = window.scrollY > 60
+      ? 'rgba(255,0,128,.65)'
+      : 'rgba(255,0,128,.25)';
+  }, {passive: true});
+})();
+
+// ── SMOOTH SCROLL ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+</script>
+</body>
+</html>
